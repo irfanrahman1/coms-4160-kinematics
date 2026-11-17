@@ -636,16 +636,16 @@ At this stage, you should be able to run `./kinematics ../data/chimpanzee-hand.j
 You do not need to do anything here. Solution is already given.
 
 ### `src/end_effectors_objective_and_gradient.cpp`
-See instructions above
+See instructions in the above README and the header files to fill in the code.
 
 ### `src/kinematics_jacobian.cpp`
-TSee instructions above
+See instructions in the above README and the header files to fill in the code.
 
 ### `src/projected_gradient_descent.cpp`
-See instructions above
+See instructions in the above README and the header files to fill in the code.
 
 ### `src/line_search.cpp`
-See instructions above
+See instructions in the above README and the header files to fill in the code.
 
 [eulerangles]: https://en.wikipedia.org/wiki/Euler_angles
 
