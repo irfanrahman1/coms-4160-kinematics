@@ -9,6 +9,18 @@ void linear_blend_skinning(
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code
-  U = V;
+  U = Eigen::MatrixXd::Zero(V.rows(), 3);
+
+  for (int i = 0; i < V.rows(); i++) {
+      Eigen::Vector3d v = V.row(i).transpose();
+      Eigen::Vector3d sum(0,0,0);
+      for (int j = 0; j < skeleton.size(); j++) {
+          int w = skeleton[j].weight_index;
+          if (w != -1) {
+              sum += W(i, w) * (T[j] * v);
+          }
+      }
+      U.row(i) = sum.transpose();
+  }
   /////////////////////////////////////////////////////////////////////////////
 }

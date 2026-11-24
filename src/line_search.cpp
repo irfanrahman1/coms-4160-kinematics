@@ -10,6 +10,18 @@ double line_search(
 {
   /////////////////////////////////////////////////////////////////////////////
   // Replace with your code
+  double E0 = f(z);
+  double sigma = max_step;
+
+  // keep halving the step until the energy goes down
+  for (int k = 0; k < 60; k++) {
+      Eigen::VectorXd znew = z + sigma * dz;
+      proj_z(znew);
+      if (f(znew) < E0) {
+          return sigma;
+      }
+      sigma = sigma / 2.0;
+  }
   return 0;
   /////////////////////////////////////////////////////////////////////////////
 }
